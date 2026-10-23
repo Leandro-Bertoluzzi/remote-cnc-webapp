@@ -33,7 +33,7 @@ export default function useAuth(admin = false) {
                 const decision = resolveAccess({
                     hasToken: true,
                     isAdmin: admin,
-                    role: response.data?.role,
+                    role: response.role,
                     callbackUrl,
                 });
 
