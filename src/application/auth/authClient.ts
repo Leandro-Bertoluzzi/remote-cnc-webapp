@@ -3,9 +3,7 @@ export interface LoginResponse {
 }
 
 export interface AuthResponse {
-    data?: {
-        role?: string;
-    };
+    role: string;
 }
 
 export interface AuthClient {
