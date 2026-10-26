@@ -1,12 +1,13 @@
 "use client";
 
-import { createContext, ReactNode, useContext, useEffect, useState } from "react";
+import { createContext, ReactNode, useCallback, useContext, useEffect, useState } from "react";
 import { WorkerStatus, WorkerStatusClient } from "@/application/worker/workerStatusClient";
 import { createWorkerStatusClient } from "@/infrastructure/clients/workerStatusClient";
 import { useNotification } from "./notificationContext";
 
 interface WorkerStatusContextProps {
     workerStatus: WorkerStatus;
+    updateWorkerStatus: () => void;
 }
 
 const INITIAL_STATUS: WorkerStatus = {
@@ -31,23 +32,27 @@ export function WorkerStatusProvider({ children, client = defaultClient }: Worke
     const { showErrorDialog } = useNotification();
 
     useEffect(() => {
-        const request_status = () => {
-            client
-                .checkStatus()
-                .then((response) => setWorkerStatus(response))
-                .catch((error) => {
-                    setWorkerStatus(INITIAL_STATUS);
-                    showErrorDialog(error.message);
-                });
-        };
+        client
+            .checkStatus()
+            .then((response) => setWorkerStatus(response))
+            .catch((error) => {
+                setWorkerStatus(INITIAL_STATUS);
+                showErrorDialog(error.message);
+            });
+    }, [client, showErrorDialog]);
 
-        const id = setInterval(request_status, 1000);
-
-        return () => clearInterval(id);
+    const updateWorkerStatus = useCallback(() => {
+        client
+            .checkStatus()
+            .then((response) => setWorkerStatus(response))
+            .catch((error) => {
+                setWorkerStatus(INITIAL_STATUS);
+                showErrorDialog(error.message);
+            });
     }, [client, showErrorDialog]);
 
     return (
-        <WorkerStatusContext.Provider value={{ workerStatus }}>
+        <WorkerStatusContext.Provider value={{ workerStatus, updateWorkerStatus }}>
             {children}
         </WorkerStatusContext.Provider>
     );
