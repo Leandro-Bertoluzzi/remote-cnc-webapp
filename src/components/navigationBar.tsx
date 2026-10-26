@@ -8,7 +8,7 @@ import { GrTask } from "react-icons/gr";
 import { HiOutlineUsers } from "react-icons/hi2";
 import LabeledIcon from "./discrete/labeledIcon";
 import Link from "next/link";
-import { MdOutlineGamepad } from "react-icons/md";
+import { MdOutlineGamepad, MdRefresh } from "react-icons/md";
 import { MouseEventHandler, useState } from "react";
 import { PiFiles, PiToolbox } from "react-icons/pi";
 import useScreenSize from "@/hooks/useScreenSize";
@@ -55,14 +55,14 @@ const links = [
 
 function DeviceStatus({ onStop }: { onStop: () => void }) {
     // Context
-    const { workerStatus } = useWorkerStatus();
+    const { workerStatus, updateWorkerStatus } = useWorkerStatus();
 
     // Calculated values
     const status = workerStatus.available
         ? "Disponible"
         : workerStatus.running
-          ? "Ocupado"
-          : "Deshabilitado";
+            ? "Ocupado"
+            : "Deshabilitado";
 
     // Event handlers
     const handleEmergencyStop: MouseEventHandler<HTMLButtonElement> = (event) => {
@@ -75,9 +75,12 @@ function DeviceStatus({ onStop }: { onStop: () => void }) {
             <Button onClick={handleEmergencyStop} color="light">
                 <AiOutlineStop size={20} color="red" /> Detener
             </Button>
-            <Button as="span" color="light">
+            <span className="flex row items-center gap-2 border border-1 rounded-full px-4 py-2">
                 {`Equipo: ${status}`}
-            </Button>
+                <Button pill onClick={updateWorkerStatus} color="light" size="xs">
+                    <MdRefresh size={20} />
+                </Button>
+            </span>
         </>
     );
 }
