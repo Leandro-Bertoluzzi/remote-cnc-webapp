@@ -112,7 +112,10 @@ jest.mock("@/components/dialogs/messageDialog", () =>
     )
 );
 
-function createItemsClient(materialsToReturn: Material[] | Error, toolsToReturn: Tool[] | Error): ItemsClient {
+function createItemsClient(
+    materialsToReturn: Material[] | Error,
+    toolsToReturn: Tool[] | Error
+): ItemsClient {
     return {
         getFiles: jest.fn(() => Promise.resolve([])),
         getMaterials: jest.fn(() =>
@@ -122,7 +125,9 @@ function createItemsClient(materialsToReturn: Material[] | Error, toolsToReturn:
         ),
         getTasks: jest.fn(() => Promise.resolve([])),
         getTools: jest.fn(() =>
-            toolsToReturn instanceof Error ? Promise.reject(toolsToReturn) : Promise.resolve(toolsToReturn)
+            toolsToReturn instanceof Error
+                ? Promise.reject(toolsToReturn)
+                : Promise.resolve(toolsToReturn)
         ),
         getUsers: jest.fn(() => Promise.resolve([])),
     };

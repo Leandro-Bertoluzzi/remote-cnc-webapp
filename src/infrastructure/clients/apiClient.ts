@@ -22,7 +22,9 @@ function buildHeaders(json = false, extraHeaders?: HeadersInit): HeadersInit | u
 
     return {
         ...baseHeaders,
-        ...(extraHeaders instanceof Headers ? Object.fromEntries(extraHeaders.entries()) : extraHeaders),
+        ...(extraHeaders instanceof Headers
+            ? Object.fromEntries(extraHeaders.entries())
+            : extraHeaders),
     };
 }
 
@@ -59,7 +61,9 @@ export function createApiClient(tokenProvider: TokenProvider): ApiClient {
                 response = await fetch(apiUrl, {
                     method,
                     headers: buildHeaders(options.json, options.headers),
-                    body: options.json ? JSON.stringify(options.body) : (options.body as BodyInit | null | undefined),
+                    body: options.json
+                        ? JSON.stringify(options.body)
+                        : (options.body as BodyInit | null | undefined),
                 });
             } catch (error) {
                 console.error("Error connecting to API:", error);

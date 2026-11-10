@@ -47,7 +47,15 @@ export default function ConnectButton() {
             size="md"
         >
             <span className="flex items-center gap-2">
-                {isConnected ? <>Disconnect <TbPlugX /></> : <>Connect <TbPlug /></>}
+                {isConnected ? (
+                    <>
+                        Disconnect <TbPlugX />
+                    </>
+                ) : (
+                    <>
+                        Connect <TbPlug />
+                    </>
+                )}
             </span>
         </Button>
     );

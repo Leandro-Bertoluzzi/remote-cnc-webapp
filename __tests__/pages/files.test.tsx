@@ -71,7 +71,9 @@ jest.mock("@/components/dialogs/messageDialog", () =>
 function createItemsClient(filesToReturn: FileInfo[] | Error): ItemsClient {
     return {
         getFiles: jest.fn(() =>
-            filesToReturn instanceof Error ? Promise.reject(filesToReturn) : Promise.resolve(filesToReturn)
+            filesToReturn instanceof Error
+                ? Promise.reject(filesToReturn)
+                : Promise.resolve(filesToReturn)
         ),
         getMaterials: jest.fn(() => Promise.resolve([])),
         getTasks: jest.fn(() => Promise.resolve([])),
