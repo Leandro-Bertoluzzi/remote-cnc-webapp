@@ -53,7 +53,7 @@ export default function TaskCard(props: TaskCardProps) {
     } = props;
 
     // Context
-    const { files, materials, tools } = useItems();
+    const { files, materials, tools, users } = useItems();
 
     // Text
     const materialText = `Material: ${materials.find((material) => material.id == task.material_id)?.name}`;
@@ -126,10 +126,10 @@ export default function TaskCard(props: TaskCardProps) {
     if (
         [TASK_ON_HOLD_STATUS, TASK_IN_PROGRESS_STATUS, TASK_FINISHED_STATUS].includes(task.status)
     ) {
-        additionalText.push(`Aprobada por ${task.admin_id}`);
+        additionalText.push(`Aprobada por ${users.find((user) => user.id == task.admin_id)?.email}`);
     }
     if (task.status === TASK_CANCELLED_STATUS && task.admin_id) {
-        additionalText.push(`Rechazada por ${task.admin_id}`);
+        additionalText.push(`Rechazada por ${users.find((user) => user.id == task.admin_id)?.email}`);
     }
     if (task.status === TASK_CANCELLED_STATUS) {
         additionalText.push(`Motivo de cancelación: ${task.cancellation_reason}`);

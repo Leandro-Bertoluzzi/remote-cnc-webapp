@@ -45,14 +45,16 @@ export const ItemsProvider = ({ children, client = defaultClient }: ItemsProvide
     // Private methods
     const queryTaskItems = useCallback(async () => {
         try {
-            const [_files, _materials, _tools] = await Promise.all([
+            const [_files, _materials, _tools, _users] = await Promise.all([
                 client.getFiles(),
                 client.getMaterials(),
                 client.getTools(),
+                client.getUsers(),
             ]);
             setFiles(_files);
             setMaterials(_materials);
             setTools(_tools);
+            setUsers(_users);
         } catch (error) {
             if (error instanceof Error) {
                 showErrorDialog(error.message);
