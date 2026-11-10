@@ -30,8 +30,8 @@ export interface JogPayload {
 }
 
 export interface ControllerClient {
-    subscribeStatus: (channel: string, onStatus: (status: GrblStatus) => void) => () => void;
-    subscribeMessages: (channel: string, onMessage: (message: GrblMessage) => void) => () => void;
+    subscribeStatus: (onStatus: (status: GrblStatus) => void) => () => void;
+    subscribeMessages: (onMessage: (message: GrblMessage) => void) => () => void;
     acquireSession: () => Promise<SessionResponse>;
     getSession: () => Promise<SessionResponse | null>;
     renewSession: (sessionId: string) => Promise<SessionRenewResponse>;

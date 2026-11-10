@@ -11,6 +11,9 @@ import GrblStatus from "@/types/GrblStatus";
 import { createApiClient } from "@/infrastructure/clients/apiClient";
 import { createSessionStorageClient } from "@/infrastructure/clients/sessionStorageClient";
 
+const CHANNEL_STATUS = "grbl_status";
+const CHANNEL_MESSAGES = "grbl_messages";
+
 const sessionStorageClient = createSessionStorageClient();
 const apiClient = createApiClient(sessionStorageClient);
 
@@ -24,12 +27,12 @@ export function createControllerClient(): ControllerClient {
     let isPaused = false;
 
     return {
-        subscribeStatus: (channel: string, onStatus: (status: GrblStatus) => void) => {
-            const es = apiClient.stream(channel);
+        subscribeStatus: (onStatus: (status: GrblStatus) => void) => {
+            const es = apiClient.stream(CHANNEL_STATUS);
 
             es.onopen = () => console.log(">>> Connection opened!");
             es.onerror = (e) => console.log("ERROR!", e);
-            es.addEventListener(channel, (event) => {
+            es.addEventListener(CHANNEL_STATUS, (event) => {
                 if (event.data) {
                     onStatus(JSON.parse(event.data));
                 }
@@ -38,12 +41,12 @@ export function createControllerClient(): ControllerClient {
             return () => es.close();
         },
 
-        subscribeMessages: (channel: string, onMessage: (message: GrblMessage) => void) => {
-            const es = apiClient.stream(channel);
+        subscribeMessages: (onMessage: (message: GrblMessage) => void) => {
+            const es = apiClient.stream(CHANNEL_MESSAGES);
 
             es.onopen = () => console.log(">>> Connection opened!");
             es.onerror = (e) => console.log("ERROR!", e);
-            es.addEventListener(channel, (event) => {
+            es.addEventListener(CHANNEL_MESSAGES, (event) => {
                 if (event.data) {
                     onMessage(JSON.parse(event.data));
                 }

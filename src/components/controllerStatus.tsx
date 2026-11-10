@@ -82,7 +82,7 @@ export default function ControllerStatus() {
     );
 
     useEffect(() => {
-        return controllerClient.subscribeStatus("grbl_status", updateStatus);
+        return controllerClient.subscribeStatus(updateStatus);
     }, [controllerClient, updateStatus]);
 
     return (
