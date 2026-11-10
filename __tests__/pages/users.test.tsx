@@ -79,7 +79,9 @@ function createItemsClient(usersToReturn: User[] | Error): ItemsClient {
         getTasks: jest.fn(() => Promise.resolve([])),
         getTools: jest.fn(() => Promise.resolve([])),
         getUsers: jest.fn(() =>
-            usersToReturn instanceof Error ? Promise.reject(usersToReturn) : Promise.resolve(usersToReturn)
+            usersToReturn instanceof Error
+                ? Promise.reject(usersToReturn)
+                : Promise.resolve(usersToReturn)
         ),
     };
 }

@@ -61,8 +61,8 @@ function DeviceStatus({ onStop }: { onStop: () => void }) {
     const status = workerStatus.available
         ? "Disponible"
         : workerStatus.running
-            ? "Ocupado"
-            : "Deshabilitado";
+          ? "Ocupado"
+          : "Deshabilitado";
 
     // Event handlers
     const handleEmergencyStop: MouseEventHandler<HTMLButtonElement> = (event) => {
@@ -75,7 +75,7 @@ function DeviceStatus({ onStop }: { onStop: () => void }) {
             <Button onClick={handleEmergencyStop} color="light">
                 <AiOutlineStop size={20} color="red" /> Detener
             </Button>
-            <span className="flex row items-center gap-2 border border-1 rounded-full px-4 py-2">
+            <span className="row border-1 flex items-center gap-2 rounded-full border px-4 py-2">
                 {`Equipo: ${status}`}
                 <Button pill onClick={updateWorkerStatus} color="light" size="xs">
                     <MdRefresh size={20} />

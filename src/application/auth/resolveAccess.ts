@@ -10,7 +10,12 @@ export interface AccessDecision {
     redirectTo?: string;
 }
 
-export function resolveAccess({ hasToken, isAdmin, role, callbackUrl }: AccessContext): AccessDecision {
+export function resolveAccess({
+    hasToken,
+    isAdmin,
+    role,
+    callbackUrl,
+}: AccessContext): AccessDecision {
     if (!hasToken) {
         return {
             authorized: false,

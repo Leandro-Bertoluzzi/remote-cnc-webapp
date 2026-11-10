@@ -214,12 +214,7 @@ describe("TasksView", () => {
     });
 
     it("notifies error querying items from API", async () => {
-        const client = createItemsClient(
-            [],
-            [],
-            [],
-            new Error("Error en comunicación con API")
-        );
+        const client = createItemsClient([], [], [], new Error("Error en comunicación con API"));
 
         // Instantiate widget under test
         render(<WrappedComponent client={client} />);

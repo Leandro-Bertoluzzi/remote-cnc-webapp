@@ -25,7 +25,10 @@ interface WorkerStatusProviderProps {
 
 const defaultClient = createWorkerStatusClient();
 
-export function WorkerStatusProvider({ children, client = defaultClient }: WorkerStatusProviderProps) {
+export function WorkerStatusProvider({
+    children,
+    client = defaultClient,
+}: WorkerStatusProviderProps) {
     const [workerStatus, setWorkerStatus] = useState(INITIAL_STATUS);
 
     // Context

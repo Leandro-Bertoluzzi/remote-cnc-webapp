@@ -62,13 +62,15 @@ export const ItemsProvider = ({ children, client = defaultClient }: ItemsProvide
 
     // Shared methods
     const fetchFiles = useCallback(() => {
-        client.getFiles()
+        client
+            .getFiles()
             .then(setFiles)
             .catch((error) => showErrorDialog(error.message));
     }, [client, showErrorDialog]);
 
     const fetchMaterials = useCallback(() => {
-        client.getMaterials()
+        client
+            .getMaterials()
             .then(setMaterials)
             .catch((error) => showErrorDialog(error.message));
     }, [client, showErrorDialog]);
@@ -79,7 +81,8 @@ export const ItemsProvider = ({ children, client = defaultClient }: ItemsProvide
                 queryTaskItems();
             }
 
-            client.getTasks()
+            client
+                .getTasks()
                 .then(setTasks)
                 .catch((error) => showErrorDialog(error.message));
         },
@@ -87,13 +90,15 @@ export const ItemsProvider = ({ children, client = defaultClient }: ItemsProvide
     );
 
     const fetchTools = useCallback(() => {
-        client.getTools()
+        client
+            .getTools()
             .then(setTools)
             .catch((error) => showErrorDialog(error.message));
     }, [client, showErrorDialog]);
 
     const fetchUsers = useCallback(() => {
-        client.getUsers()
+        client
+            .getUsers()
             .then(setUsers)
             .catch((error) => showErrorDialog(error.message));
     }, [client, showErrorDialog]);
