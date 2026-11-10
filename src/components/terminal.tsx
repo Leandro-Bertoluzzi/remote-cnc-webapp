@@ -35,7 +35,7 @@ export default function Terminal(props: TerminalProps) {
 
     // State hooks
     useEffect(() => {
-        return controllerClient.subscribeMessages("grbl_messages", updateMessages);
+        return controllerClient.subscribeMessages(updateMessages);
     }, [controllerClient, updateMessages]);
 
     /*  Function: sendCommand
