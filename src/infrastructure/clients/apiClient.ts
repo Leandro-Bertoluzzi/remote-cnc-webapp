@@ -5,29 +5,47 @@ function appendToken(relativeUrl: string, token: string): string {
     return `${relativeUrl}${relativeUrl.includes("?") ? "&" : "?"}token=${token}`;
 }
 
-function buildHeaders(json = false): HeadersInit | undefined {
-    if (!json) {
-        return undefined;
+function buildHeaders(json = false, extraHeaders?: HeadersInit): HeadersInit | undefined {
+    const baseHeaders: HeadersInit = {
+        Accept: "application/json",
+    };
+
+    if (json) {
+        Object.assign(baseHeaders, {
+            "Content-Type": "application/json",
+        });
+    }
+
+    if (!extraHeaders) {
+        return baseHeaders;
     }
 
     return {
-        Accept: "application/json",
-        "Content-Type": "application/json",
+        ...baseHeaders,
+        ...(extraHeaders instanceof Headers ? Object.fromEntries(extraHeaders.entries()) : extraHeaders),
     };
 }
 
 async function parseError(response: Response): Promise<Error> {
+    const contentType = response.headers.get("content-type") || "";
+    if (!contentType.includes("application/json")) {
+        return Error(`${response.status} ${response.statusText}`);
+    }
+
     const res = await response.json();
     if (!res.detail) {
         return Error(`${response.status} ${response.statusText}`);
     }
 
-    let detail = "";
-    res.detail.forEach((item: { msg: string }) => {
-        detail += `${item.msg}\n`;
-    });
+    if (Array.isArray(res.detail)) {
+        let detail = "";
+        res.detail.forEach((item: { msg: string }) => {
+            detail += `${item.msg}\n`;
+        });
+        return Error(`${response.status} ${response.statusText}: ${detail}`);
+    }
 
-    return Error(`${response.status} ${response.statusText}: ${detail}`);
+    return Error(`${response.status} ${response.statusText}: ${res.detail}`);
 }
 
 export function createApiClient(tokenProvider: TokenProvider): ApiClient {
@@ -40,10 +58,11 @@ export function createApiClient(tokenProvider: TokenProvider): ApiClient {
             try {
                 response = await fetch(apiUrl, {
                     method,
-                    headers: buildHeaders(options.json),
+                    headers: buildHeaders(options.json, options.headers),
                     body: options.json ? JSON.stringify(options.body) : (options.body as BodyInit | null | undefined),
                 });
-            } catch {
+            } catch (error) {
+                console.error("Error connecting to API:", error);
                 throw Error("Falló la conexión con la API");
             }
 
@@ -51,7 +70,8 @@ export function createApiClient(tokenProvider: TokenProvider): ApiClient {
                 throw await parseError(response);
             }
 
-            return await response.json();
+            const text = await response.text();
+            return text ? JSON.parse(text) : null;
         },
 
         stream(channel: string): EventSource {

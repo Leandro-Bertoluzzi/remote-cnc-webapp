@@ -26,5 +26,4 @@ export interface TaskClient {
     updateTask: (taskId: number, payload: TaskPayload) => Promise<TaskActionResponse>;
     updateTaskStatus: (taskId: number, payload: TaskStatusPayload) => Promise<TaskActionResponse>;
     cancelTask: (taskId: number, cancellationReason: string) => Promise<TaskActionResponse>;
-    togglePause: () => Promise<TaskActionResponse>;
 }

@@ -3,6 +3,7 @@ import { VscSend } from "react-icons/vsc";
 import { TextInput, Button } from "flowbite-react";
 import { useAppClients } from "@/contexts/appClientsContext";
 import { useConnection } from "@/contexts/connectionContext";
+import { useNotification } from "@/contexts/notificationContext";
 import { useState, useEffect, useRef, useCallback } from "react";
 
 export interface TerminalProps {
@@ -20,8 +21,9 @@ export default function Terminal(props: TerminalProps) {
     const [text, setText] = useState<string>("");
 
     // Context
-    const { connected } = useConnection();
+    const { isConnected, sessionId } = useConnection();
     const { controllerClient } = useAppClients();
+    const { showErrorDialog } = useNotification();
 
     // Actions
     const updateMessages = useCallback((data: GrblMessage) => {
@@ -40,8 +42,13 @@ export default function Terminal(props: TerminalProps) {
      *   Description: Requests the API to execute the command
      */
     const sendCommand = () => {
+        if (!sessionId) {
+            showErrorDialog("Debe iniciar una sesión CNC");
+            return;
+        }
+
         controllerClient
-            .sendCommand(text)
+            .sendCommand(text, sessionId)
             .then((response) => console.log("SUCCESS: ", response))
             .catch((error) => console.log("ERROR: ", error));
         setText("");
@@ -59,7 +66,7 @@ export default function Terminal(props: TerminalProps) {
                     <div key={index}>{`> ${message}`}</div>
                 ))}
             </div>
-            {sender && connected && (
+            {sender && isConnected && (
                 <div className="relative">
                     <TextInput
                         placeholder="A command..."

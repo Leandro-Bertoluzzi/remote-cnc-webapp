@@ -31,7 +31,7 @@ export default function Joystick() {
 
     // Context
     const { showErrorDialog } = useNotification();
-    const { connected } = useConnection();
+    const { isConnected, sessionId } = useConnection();
     const { controllerClient } = useAppClients();
 
     // Handlers
@@ -72,12 +72,17 @@ export default function Joystick() {
             mode: "distance_incremental",
         };
 
-        controllerClient.jog(body).catch((error) => showErrorDialog(error.message));
+        if (!sessionId) {
+            showErrorDialog("Debe iniciar una sesión CNC");
+            return;
+        }
+
+        controllerClient.jog(body, sessionId).catch((error) => showErrorDialog(error.message));
     };
 
     return (
         <>
-            <div className={"grid grid-cols-3 gap-2" + (connected ? "" : " disabled")}>
+            <div className={"grid grid-cols-3 gap-2" + (isConnected ? "" : " disabled")}>
                 <JoystickButton index={0} onclick={() => handleMove(-1, 1, 0)} />
                 <JoystickButton index={1} onclick={() => handleMove(0, 1, 0)} />
                 <JoystickButton index={2} onclick={() => handleMove(1, 1, 0)} />
@@ -90,7 +95,7 @@ export default function Joystick() {
                 <JoystickButton index={5} onclick={() => handleMove(0, -1, 0)} />
                 <JoystickButton index={4} onclick={() => handleMove(1, -1, 0)} />
             </div>
-            <div className={"m-4 grid grid-cols-2 gap-2" + (connected ? "" : " disabled")}>
+            <div className={"m-4 grid grid-cols-2 gap-2" + (isConnected ? "" : " disabled")}>
                 <LabeledNumberInput
                     label="Paso en X"
                     name="step-x"

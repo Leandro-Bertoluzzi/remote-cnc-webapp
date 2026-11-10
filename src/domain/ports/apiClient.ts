@@ -1,6 +1,7 @@
 export interface ApiRequestOptions {
     body?: unknown;
     json?: boolean;
+    headers?: HeadersInit;
 }
 
 export interface ApiClient {

@@ -2,7 +2,7 @@ import ActionsPanel from "./actionsPanel";
 import { HiAdjustments, HiClipboardList } from "react-icons/hi";
 import Joystick from "./joystick";
 import { MdOutlineGamepad } from "react-icons/md";
-import PortsList from "./discrete/portsList";
+import ConnectButton from "./discrete/connectButton";
 import TabGroup from "./containers/tabGroup";
 
 const tabs = [
@@ -11,7 +11,7 @@ const tabs = [
         icon: HiAdjustments,
         content: (
             <>
-                <PortsList />
+                <ConnectButton />
                 <ActionsPanel />
             </>
         ),

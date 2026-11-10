@@ -9,15 +9,20 @@ export default function ActionsPanel() {
 
     // Context
     const { showErrorDialog, showNotification } = useNotification();
-    const { connected } = useConnection();
+    const { isConnected, sessionId } = useConnection();
     const { controllerClient } = useAppClients();
 
     /*  Function: sendCommand
      *   Description: Requests the API to execute a command
      */
     const sendCommand = (command: string) => {
+        if (!sessionId) {
+            showErrorDialog("Debe iniciar una sesión CNC");
+            return;
+        }
+
         controllerClient
-            .sendCommand(command)
+            .sendCommand(command, sessionId)
             .then((response) => showNotification(response.success))
             .catch((error) => showErrorDialog(error.message));
     };
@@ -26,8 +31,13 @@ export default function ActionsPanel() {
      *   Description: Requests the API to pause or resume the execution
      */
     async function togglePausedTask() {
+        if (!sessionId) {
+            showErrorDialog("Debe iniciar una sesión CNC");
+            return;
+        }
+
         controllerClient
-            .togglePause()
+            .togglePause(sessionId)
             .then((response) => setPausedText(response.paused ? "Retomar" : "Pausar"))
             .catch((error) => showErrorDialog(error.message));
     }
@@ -52,7 +62,7 @@ export default function ActionsPanel() {
                     },
                 },
             ]}
-            disabled={!connected}
+            disabled={!isConnected}
         />
     );
 }
