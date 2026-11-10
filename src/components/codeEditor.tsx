@@ -12,6 +12,8 @@ import { RiUploadCloud2Line, RiDownloadCloud2Line } from "react-icons/ri";
 import ToolBar from "./containers/toolBar";
 import { useRef, useState, ChangeEvent } from "react";
 import { useAppClients } from "@/contexts/appClientsContext";
+import { useConnection } from "@/contexts/connectionContext";
+import { useNotification } from "@/contexts/notificationContext";
 
 // Type definitions
 interface CodeEditorToolBarProps {
@@ -23,6 +25,8 @@ interface CodeEditorToolBarProps {
 function CodeEditorToolBar(props: CodeEditorToolBarProps) {
     const { updateContent, setContentLocked, content } = props;
     const { controllerClient } = useAppClients();
+    const { sessionId } = useConnection();
+    const { showErrorDialog } = useNotification();
 
     // State
     const [paused, setPaused] = useState<boolean>(false);
@@ -45,9 +49,9 @@ function CodeEditorToolBar(props: CodeEditorToolBarProps) {
     }
 
     // Auxiliary methods
-    const runFile = async () => {
+    const runFile = async (activeSessionId: string) => {
         for (const line of content.split(/\r?\n/)) {
-            await controllerClient.sendCommand(line);
+            await controllerClient.sendCommand(line, activeSessionId);
         }
     };
 
@@ -86,10 +90,15 @@ function CodeEditorToolBar(props: CodeEditorToolBarProps) {
     };
 
     const startRunFile = () => {
+        if (!sessionId) {
+            showErrorDialog("Debe iniciar una sesión CNC");
+            return;
+        }
+
         setContentLocked(true);
         setRunning(true);
 
-        runFile()
+        runFile(sessionId)
             .then(() => {
                 console.log("Terminada la ejecución!");
             })

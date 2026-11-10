@@ -37,6 +37,8 @@ describe("use auth hook", () => {
             sessionStorageClient: {
                 getToken: mockedGetToken,
                 setToken: jest.fn(),
+                getCncSessionId: jest.fn(),
+                setCncSessionId: jest.fn(),
             },
             // @ts-ignore
             taskClient: {},
@@ -103,13 +105,7 @@ describe("use auth hook", () => {
     it("redirects to index due to lack of permissions", async () => {
         // Mock dependencies
         mockedVerify.mockResolvedValue({
-            message: "Mocked response from the API",
-            data: {
-                id: 1,
-                name: "User",
-                email: "user@test.com",
-                role: "user",
-            },
+            role: "user",
         });
         mockedGetToken.mockReturnValue("VALID_TOKEN");
         mockPathName.mockReturnValue("");
@@ -132,13 +128,7 @@ describe("use auth hook", () => {
     test.each([false, true])("successfull authentication", async (admin) => {
         // Mock dependencies
         mockedVerify.mockResolvedValue({
-            message: "Mocked response from the API",
-            data: {
-                id: 2,
-                name: "Admin",
-                email: "admin@test.com",
-                role: "admin",
-            },
+            role: "admin",
         });
         mockedGetToken.mockReturnValue("VALID_TOKEN");
         mockPathName.mockReturnValue("");

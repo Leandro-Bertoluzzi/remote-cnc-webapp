@@ -1,26 +1,36 @@
 "use client";
 
-import { createContext, ReactNode, useContext, useState, useCallback } from "react";
+import { createContext, ReactNode, useContext, useMemo, useState, useCallback } from "react";
 
 interface ConnectionContextProps {
-    updateConnected: (connected: boolean) => void;
-    connected: boolean;
+    setSession: (sessionId: string | null) => void;
+    clearSession: () => void;
+    isConnected: boolean;
+    sessionId: string | null;
 }
 
 const ConnectionContext = createContext<ConnectionContextProps | undefined>(undefined);
 
 export function ConnectionProvider({ children }: { children: ReactNode }) {
-    const [connected, setConnected] = useState<boolean>(false);
+    const [sessionId, setSessionId] = useState<string | null>(null);
 
-    const updateConnected = useCallback((conn: boolean) => {
-        setConnected(conn);
+    const setSession = useCallback((nextSessionId: string | null) => {
+        setSessionId(nextSessionId);
     }, []);
+
+    const clearSession = useCallback(() => {
+        setSessionId(null);
+    }, []);
+
+    const isConnected = useMemo(() => Boolean(sessionId), [sessionId]);
 
     return (
         <ConnectionContext.Provider
             value={{
-                updateConnected,
-                connected,
+                setSession,
+                clearSession,
+                isConnected,
+                sessionId,
             }}
         >
             {children}
