@@ -61,14 +61,10 @@ export default function ControllerStatus() {
                 setWpos(data.status.wpos);
             }
 
-            if (data.sent_lines) {
-                setSentLines(data.sent_lines);
-            }
-            if (data.processed_lines) {
-                setProcessedLines(data.processed_lines);
-            }
-            if (data.total_lines) {
-                setTotalLines(data.total_lines);
+            if (data.file_progress) {
+                setSentLines(data.file_progress.sent_lines);
+                setProcessedLines(data.file_progress.processed_lines);
+                setTotalLines(data.file_progress.total_lines);
             }
 
             if (data.parserstate) {

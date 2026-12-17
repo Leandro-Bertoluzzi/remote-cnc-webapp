@@ -2,7 +2,6 @@ import {
     BUTTON_CANCEL,
     BUTTON_EDIT,
     BUTTON_APPROVE,
-    BUTTON_PAUSE,
     BUTTON_REMOVE,
     BUTTON_RESTORE,
     BUTTON_REPEAT,
@@ -23,7 +22,6 @@ export interface TaskCardProps {
     onApprove: () => void;
     onRestore: () => void;
     onRun: () => void;
-    onPause: () => void;
     onRetry: () => void;
 }
 
@@ -48,7 +46,6 @@ export default function TaskCard(props: TaskCardProps) {
         onApprove,
         onRestore,
         onRun,
-        onPause,
         onRetry,
     } = props;
 
@@ -94,17 +91,11 @@ export default function TaskCard(props: TaskCardProps) {
         type: BUTTON_RUN,
         action: onRun,
     };
-    const btnPause: ButtonInfo = {
-        //('Retomar' if self.paused else 'Pausar', self.pauseTask)
-        type: BUTTON_PAUSE,
-        action: onPause,
-    };
 
     const button_info: ButtonInfoArray = {
         [TASK_INITIAL_STATUS]: [btnEdit, btnApprove, btnCancel],
         [TASK_ON_HOLD_STATUS]: [btnCancel, btnRun],
         [TASK_CANCELLED_STATUS]: [btnRemove, btnRestore],
-        [TASK_IN_PROGRESS_STATUS]: [btnPause],
         [TASK_FINISHED_STATUS]: [btnRepeat, btnRemove],
         [TASK_FAILED_STATUS]: [btnRetry],
     };

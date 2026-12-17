@@ -17,9 +17,11 @@ export interface ModalState {
 }
 
 export default interface GrblStatus {
-    sent_lines?: number;
-    processed_lines?: number;
-    total_lines?: number;
+    file_progress?: {
+        sent_lines: number;
+        processed_lines: number;
+        total_lines: number;
+    };
     status?: {
         activeState: string;
         mpos: Coordinates;

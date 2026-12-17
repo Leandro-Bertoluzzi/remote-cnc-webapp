@@ -11,7 +11,6 @@ import TaskForm from "@/components/forms/taskForm";
 import { useNotification } from "@/contexts/notificationContext";
 import { useState, useEffect } from "react";
 import { useItems } from "@/contexts/itemsContext";
-import { useConnection } from "@/contexts/connectionContext";
 import { TASK_APPROVED_STATUS, TASK_INITIAL_STATUS } from "@/components/cards/taskCard";
 import withAuthentication from "@/components/wrappers/withAuthentication";
 import { useAppClients } from "@/contexts/appClientsContext";
@@ -41,8 +40,7 @@ function TasksView() {
     // Context
     const { showErrorDialog, showNotification } = useNotification();
     const { tasks, fetchTasks } = useItems();
-    const { sessionId } = useConnection();
-    const { taskClient, controllerClient } = useAppClients();
+    const { taskClient } = useAppClients();
 
     // Event handlers
     const toggleModal = (
@@ -105,15 +103,6 @@ function TasksView() {
 
     const restoreTask = (task: Task) => {
         updateTaskStatus(TASK_INITIAL_STATUS, task);
-    };
-
-    const togglePausedTask = () => {
-        if (!sessionId) {
-            showErrorDialog("Debe iniciar una sesión CNC");
-            return;
-        }
-
-        controllerClient.togglePause(sessionId).catch((err) => showErrorDialog(err.message));
     };
 
     useEffect(() => {
@@ -188,7 +177,6 @@ function TasksView() {
                                         task
                                     )
                                 }
-                                onPause={() => togglePausedTask()}
                                 onRetry={() => toggleModal("create", true, task)}
                             />
                         ))}

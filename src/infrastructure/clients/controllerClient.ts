@@ -11,8 +11,8 @@ import GrblStatus from "@/types/GrblStatus";
 import { createApiClient } from "@/infrastructure/clients/apiClient";
 import { createSessionStorageClient } from "@/infrastructure/clients/sessionStorageClient";
 
-const CHANNEL_STATUS = "grbl_status";
-const CHANNEL_MESSAGES = "grbl_messages";
+const CHANNEL_STATUS = "grbl:status";
+const CHANNEL_MESSAGES = "grbl:messages";
 
 const sessionStorageClient = createSessionStorageClient();
 const apiClient = createApiClient(sessionStorageClient);
